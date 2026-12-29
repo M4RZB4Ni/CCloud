@@ -1,45 +1,31 @@
+import 'package:ccloud_client/core/presentation/app_theme.dart';
 import 'package:flutter/material.dart';
 
-class CCloudApp extends StatelessWidget {
+import 'routing/app_router.dart';
+
+class CCloudApp extends StatefulWidget {
   const CCloudApp({super.key});
 
   @override
+  State<CCloudApp> createState() => _CCloudAppState();
+}
+
+class _CCloudAppState extends State<CCloudApp> {
+  late final _router = createAppRouter();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp.router(
       title: 'CCloud',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: Color(0xFF14121C),
-        body: SafeArea(
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.cloud_rounded,
-                      size: 52,
-                      color: Color(0xFFD0BCFF),
-                    ),
-                    SizedBox(width: 12),
-                    Text(
-                      'CCloud',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 40,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+      theme: appTheme,
+      routerConfig: _router,
     );
   }
 }
