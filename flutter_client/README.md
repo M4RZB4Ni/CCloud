@@ -4,6 +4,9 @@ This standalone Flutter app currently displays a CCloud placeholder. Web is
 the only configured target. The native Kotlin Android app builds separately
 from the repository root.
 
+Read the [architecture guide](docs/architecture.md) for the feature layout,
+dependency rules and an end-to-end catalog example using test fixtures.
+
 ## Run locally
 
 Use Flutter stable with Dart 3.11 or later in the 3.x series and Chrome.
