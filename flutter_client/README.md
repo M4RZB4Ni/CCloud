@@ -32,6 +32,36 @@ and open [localhost](http://127.0.0.1:8080/).
 
 Keep secrets out of the client. Browser users can inspect bundled code and assets.
 
+## Architecture
+
+Each feature owns three layers. Domain contains pure Dart models, contracts
+and use cases when needed. Data implements the contracts using sources, DTOs
+and mappers. Presentation owns pages, widgets and `cubits/`, with separate
+files for Cubits and state. Data and presentation depend on domain and stay
+independent of each other. Features do not import other features.
+
+Shared models and enums live in `core/domain/models/` and `core/domain/enums/`.
+`Result<T>` represents success or a sanitized failure. `core/services/` holds
+download and local preference contracts. A download request indicates a
+platform handoff only. Playback remains feature-specific. Future browser
+implementations belong in `core/services/web/` or feature `data/adapters/web/`.
+Keep platform types behind these boundaries and follow the [security policy](../SECURITY.md).
+
+Only [app/di](lib/app/di/) uses `get_it`. Each app owns an isolated container.
+[Routing](lib/app/routing/) maps paths to pages. Shared widgets, responsive
+spacing and system-selected light and dark themes live in `core/presentation/`.
+Run `flutter test test/architecture` to check dependency directions.
+
+### Example catalog flow
+
+Without a source, the home page shows the CCloud mark. The [widget tests](test/widget_test.dart)
+inject a synthetic source into `AppDependencies`. The catalog module registers
+a lazy repository and a factory for each route's Cubit. The home page creates
+and closes the Cubit through `BlocProvider`. On load, the repository maps
+validated DTOs to `MediaSummary` values. The Cubit suppresses duplicate loads,
+ignores late results after disposal and drives loading, success, empty or
+failure UI with retry. The fixture schema is independent of any live API.
+
 ## License
 
 Copyright (c) 2025 Hossein Pira. The [MIT license](../LICENSE) is included

@@ -16,7 +16,7 @@
 
 ## Flutter architecture and implementation
 
-- Organize by feature: domain (pure Dart entities/contracts), data (DTOs, mappers, data sources and repository implementations), application (Cubit/BLoC and use cases when justified), presentation (responsive widgets). Dependencies point inward; keep Flutter, browser and transport types out of the domain. Compose dependencies at the app boundary.
+- Organize each feature into three layers. Domain holds pure Dart models, contracts and justified use cases. Data holds DTOs, mappers, data sources and repository implementations. Presentation holds responsive widgets and Cubits with their states in `presentation/cubits/`. Dependencies point inward. Keep Flutter, browser and transport types out of the domain. Compose dependencies at the app boundary in `app/di/` and keep shared download and preference contracts in `core/services/`.
 - Separate network, persistence, media playback, download and browser-specific behavior behind testable interfaces. Do not duplicate business logic across layouts/platforms.
 - Represent loading, success, empty and failure states explicitly. Validate untrusted data and return typed, sanitized failures. Do not invent provider endpoints.
 - Bound work: debounce search, suppress duplicate requests, reject stale responses after input/route changes, page incremental results, dispose subscriptions/controllers and avoid unnecessary rebuilds.

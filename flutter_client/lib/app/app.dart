@@ -1,45 +1,43 @@
+import 'dart:async';
+
+import 'package:ccloud_client/core/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
-class CCloudApp extends StatelessWidget {
-  const CCloudApp({super.key});
+import 'di/injection.dart';
+import 'pages/home_page.dart';
+import 'routing/app_router.dart';
+
+class CCloudApp extends StatefulWidget {
+  /// The app owns this container. Replacing it starts a fresh navigation tree.
+  CCloudApp({required this.dependencies}) : super(key: ObjectKey(dependencies));
+
+  final AppDependencies dependencies;
+
+  @override
+  State<CCloudApp> createState() => _CCloudAppState();
+}
+
+class _CCloudAppState extends State<CCloudApp> {
+  late final _router = createAppRouter(
+    home: HomePage(createCatalogCubit: widget.dependencies.catalogCubitFactory),
+  );
+
+  @override
+  void dispose() {
+    _router.dispose();
+    unawaited(widget.dependencies.dispose());
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp.router(
       title: 'CCloud',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: Color(0xFF14121C),
-        body: SafeArea(
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.cloud_rounded,
-                      size: 52,
-                      color: Color(0xFFD0BCFF),
-                    ),
-                    SizedBox(width: 12),
-                    Text(
-                      'CCloud',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 40,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
+      routerConfig: _router,
     );
   }
 }
