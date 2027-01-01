@@ -1,7 +1,7 @@
-import 'package:ccloud_client/core/domain/result.dart';
+import 'package:ccloud_client/core/domain/enums/failure.dart';
 import 'package:flutter/material.dart';
 
-import 'app_theme.dart';
+import '../theme/app_spacing.dart';
 
 class FailureView extends StatelessWidget {
   const FailureView({super.key, required this.failure, required this.onRetry});
@@ -23,7 +23,7 @@ class FailureView extends StatelessWidget {
           children: [
             Text(message, textAlign: TextAlign.center),
             if (failure != Failure.unsupported) ...[
-              const SizedBox(height: AppTokens.gap),
+              const SizedBox(height: AppSpacing.gap),
               FilledButton(onPressed: onRetry, child: const Text('Retry')),
             ],
           ],

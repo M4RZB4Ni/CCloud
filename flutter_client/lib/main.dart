@@ -1,4 +1,5 @@
-import 'package:ccloud_client/app/composition_root.dart';
+import 'package:ccloud_client/app/app.dart';
+import 'package:ccloud_client/app/di/injection.dart';
 import 'package:flutter/widgets.dart';
 
-void main() => runApp(composeApp());
+void main() => runApp(CCloudApp(dependencies: AppDependencies()));

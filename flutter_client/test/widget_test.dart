@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:ccloud_client/app/composition_root.dart';
-import 'package:ccloud_client/features/catalog/application/catalog_cubit.dart';
-import 'package:ccloud_client/features/catalog/presentation/catalog_page.dart';
+import 'package:ccloud_client/app/app.dart';
+import 'package:ccloud_client/app/di/injection.dart';
+import 'package:ccloud_client/features/catalog/presentation/cubits/catalog_cubit.dart';
+import 'package:ccloud_client/features/catalog/presentation/pages/catalog_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,7 +16,7 @@ void main() {
     tester,
   ) async {
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(composeApp());
+    await tester.pumpWidget(CCloudApp(dependencies: AppDependencies()));
     for (final size in const [
       Size(320, 640),
       Size(375, 812),
@@ -40,7 +41,7 @@ void main() {
   });
 
   testWidgets('unknown routes recover to the home URL', (tester) async {
-    await tester.pumpWidget(composeApp());
+    await tester.pumpWidget(CCloudApp(dependencies: AppDependencies()));
     await tester.pumpAndSettle();
     final router = GoRouter.of(tester.element(find.text('CCloud')));
     router.go('/not-a-route');
@@ -55,7 +56,9 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final pending = Completer<List<Object?>>();
       final source = FixtureCatalogSource(() => pending.future);
-      await tester.pumpWidget(composeApp(catalogSource: source));
+      await tester.pumpWidget(
+        CCloudApp(dependencies: AppDependencies(catalogSource: source)),
+      );
       await tester.pump();
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       final cubit = tester
@@ -81,7 +84,9 @@ void main() {
       if (fail) throw Exception('private provider details');
       return [];
     });
-    await tester.pumpWidget(composeApp(catalogSource: source));
+    await tester.pumpWidget(
+      CCloudApp(dependencies: AppDependencies(catalogSource: source)),
+    );
     await tester.pumpAndSettle();
     expect(find.textContaining('private'), findsNothing);
     expect(find.text('The service is unavailable.'), findsOneWidget);

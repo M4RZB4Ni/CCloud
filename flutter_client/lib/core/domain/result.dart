@@ -1,5 +1,4 @@
-/// Public failure categories. Never carry raw exceptions or provider data.
-enum Failure { invalidData, unavailable, unsupported }
+import 'enums/failure.dart';
 
 sealed class Result<T> {
   const Result();

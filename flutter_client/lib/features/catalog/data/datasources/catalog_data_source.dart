@@ -1,4 +1,4 @@
-import 'catalog_item_dto.dart';
+import '../dtos/catalog_item_dto.dart';
 
 /// Sources decode their own transport format before returning a batch.
 /// Report malformed records with FormatException. Other source exceptions

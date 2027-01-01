@@ -1,9 +1,11 @@
 import 'dart:async';
 
-import 'package:ccloud_client/core/domain/media_summary.dart';
+import 'package:ccloud_client/core/domain/enums/failure.dart';
+import 'package:ccloud_client/core/domain/models/media_summary.dart';
 import 'package:ccloud_client/core/domain/result.dart';
-import 'package:ccloud_client/features/catalog/application/catalog_cubit.dart';
-import 'package:ccloud_client/features/catalog/domain/catalog_repository.dart';
+import 'package:ccloud_client/features/catalog/presentation/cubits/catalog_cubit.dart';
+import 'package:ccloud_client/features/catalog/presentation/cubits/catalog_state.dart';
+import 'package:ccloud_client/features/catalog/domain/repositories/catalog_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Repository implements CatalogRepository {

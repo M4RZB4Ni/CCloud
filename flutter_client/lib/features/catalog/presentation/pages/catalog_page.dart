@@ -1,9 +1,10 @@
-import 'package:ccloud_client/core/presentation/content_frame.dart';
-import 'package:ccloud_client/core/presentation/failure_view.dart';
+import 'package:ccloud_client/core/presentation/widgets/content_frame.dart';
+import 'package:ccloud_client/core/presentation/widgets/failure_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../application/catalog_cubit.dart';
+import '../cubits/catalog_cubit.dart';
+import '../cubits/catalog_state.dart';
 
 class CatalogPage extends StatelessWidget {
   const CatalogPage({super.key});

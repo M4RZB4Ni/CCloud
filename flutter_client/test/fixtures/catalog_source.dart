@@ -1,5 +1,5 @@
-import 'package:ccloud_client/features/catalog/data/catalog_data_source.dart';
-import 'package:ccloud_client/features/catalog/data/catalog_item_dto.dart';
+import 'package:ccloud_client/features/catalog/data/datasources/catalog_data_source.dart';
+import 'package:ccloud_client/features/catalog/data/dtos/catalog_item_dto.dart';
 
 const syntheticMovie = {'id': 'm1', 'title': ' Paper Moons ', 'kind': 'movie'};
 const syntheticSeries = {'id': 's1', 'title': 'Orbit Nine', 'kind': 'series'};

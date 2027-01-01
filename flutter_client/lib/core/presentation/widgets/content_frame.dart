@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'app_theme.dart';
+import '../responsive/responsive_layout.dart';
+import '../theme/app_spacing.dart';
 
 class ContentFrame extends StatelessWidget {
   const ContentFrame({super.key, required this.child});
@@ -14,8 +15,10 @@ class ContentFrame extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, constraints) => Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: AppTokens.horizontalInset(constraints.maxWidth),
-              vertical: AppTokens.inset,
+              horizontal: ResponsiveLayout.horizontalInset(
+                constraints.maxWidth,
+              ),
+              vertical: AppSpacing.inset,
             ),
             child: child,
           ),

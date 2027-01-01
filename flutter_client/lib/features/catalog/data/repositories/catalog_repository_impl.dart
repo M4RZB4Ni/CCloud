@@ -1,9 +1,10 @@
-import 'package:ccloud_client/core/domain/media_summary.dart';
+import 'package:ccloud_client/core/domain/enums/failure.dart';
+import 'package:ccloud_client/core/domain/models/media_summary.dart';
 import 'package:ccloud_client/core/domain/result.dart';
 
-import '../domain/catalog_repository.dart';
-import 'catalog_data_source.dart';
-import 'catalog_item_dto.dart';
+import '../../domain/repositories/catalog_repository.dart';
+import '../datasources/catalog_data_source.dart';
+import '../mappers/catalog_item_mapper.dart';
 
 final class CatalogRepositoryImpl implements CatalogRepository {
   const CatalogRepositoryImpl(this._source);
